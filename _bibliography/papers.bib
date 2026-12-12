@@ -1,6 +1,34 @@
 ---
 ---
 
+@article{costa2026revolta,
+  abbr        = {arXiv},
+  bibtex_show = {true},
+  title       = {Revolta: A Multi-ISA Framework for Verifying Machine Learning Kernels},
+  author      = {Costa, François and Chen, Mark and Vassallo, Merritt and Kozyrakis, Christos and Bourgeat, Thomas and Aiken, Alex and Castes, Charly and Mirhoseini, Azalia},
+  journal     = {arXiv preprint arXiv:2612.14258},
+  year        = {2026},
+  abstract    = {AI agents have become very effective at generating and optimizing machine learning kernels, enabling the development of highly-specialized kernels at scale across a wide variety of accelerators. Automated kernel verification is the bottleneck of that process, both for quick validation within the agent loop and to enable the safe deployment of optimized kernels. Yet, existing verification tools provide limited support for asynchronous execution, target a single accelerator, and do not support common optimization patterns such as direct bit manipulations and mathematical approximations. We present Revolta, an accelerator-agnostic kernel verification framework with support for features and optimizations found in production-grade kernels. With Revolta, accelerator-specific frontends emit a shared representation consisting of an event graph and typed expressions. We show how the event graph enables synchronization and race detection checks across accelerator families. For well-synchronized kernels, we recover high-level mathematical intent despite approximations and bit-level manipulation. A fast canonicalization backend checks exact equivalence, while Lean handles harder proofs and error bounds. We implement support for NVIDIA PTX, AMD assembly, and AWS Trainium's NKI.ISA, and evaluate Revolta across 841 kernels. Revolta successfully verifies all 72 tested matrix multiplications with fused activations, as well as kernels with bit-level manipulations. We uncover bugs in 111 kernels, with 28 fixes accepted by maintainers so far, including in vLLM, CUTLASS, TensorRT-LLM, HipKittens, FlyDSL, AITER, and the NKI Library, spanning all three ISAs.},
+  arxiv       = {2612.14258},
+  pdf         = {https://arxiv.org/pdf/2612.14258},
+  html        = {https://arxiv.org/html/2612.14258v1},
+  selected    = {true}
+}
+
+@article{wu2026sentryward,
+  abbr        = {arXiv},
+  bibtex_show = {true},
+  title       = {SentryWard: Formal Verification of Warp-Specialized GPU Kernels},
+  author      = {Wu, Mengdi and Vennam, Sreeram and Mell, Stephen and Zhou, Ziwei and Kadam, Advay and Cheng, Xinhao and Costa, François and Aiken, Alex and Padon, Oded and Jia, Zhihao},
+  journal     = {arXiv preprint arXiv:2611.33817},
+  year        = {2026},
+  abstract    = {Modern GPU kernels overlap asynchronous data movement, computation on general-purpose cores (e.g., CUDA cores), and computation on specialized cores (e.g., tensor cores) using warp specialization. These asynchronous-overlap optimizations introduce complex synchronization requirements, where incorrect ordering of asynchronous operations can lead to data races, premature resource reuse, and incorrect results. Testing alone cannot guarantee correctness because such errors are nondeterministic and may only manifest in rare execution schedules, and existing GPU formal verification techniques have limited support for warp-specialized kernels. We present SentryWard, a framework for formally verifying warp-specialized GPU kernels. SentryWard integrates synchronization verification, data-race and resource-lifetime analysis, and functional equivalence checking. The key idea is to establish that synchronization induces the same ordering constraints across all possible execution schedules. SentryWard extends this well-synchronization analysis to modern GPU barriers with asynchronous transaction tracking and derives a schedule-independent happens-before graph. It then uses this graph to verify memory safety and construct symbolic output expressions for functional equivalence checking. While SentryWard generally assumes tensor shapes and kernel launch configurations are given and unrolls loops, it uses compact representations of repeated structures across threads and tensor computations to improve scalability. SentryWard is publicly available at https://github.com/gpu-verifier/sentryward.},
+  arxiv       = {2611.33817},
+  pdf         = {https://arxiv.org/pdf/2611.33817},
+  code        = {https://github.com/gpu-verifier/sentryward},
+  selected    = {false}
+}
+
 @article{costa2026aicompiler,
   abbr        = {arXiv},
   bibtex_show = {true},
@@ -23,7 +51,7 @@
   abstract    = {Multi-view computer vision pipelines typically rely on accurate sparse keypoints and robust descriptors. While incorporating line features has shown clear benefits for matching and pose estimation, existing point-line approaches remain inefficient: they detect points and lines separately, use increasingly heavy networks, and depend on CPU-bound heuristics that hinder real-time performance. We introduce a Unified Efficient Points and Lines (UPAL) feature extractor that jointly extracts keypoints, line segments, and feature descriptors within a single lightweight architecture. A shared backbone provides common representations that feed different branches for point and line features. Line segments are recovered through an accelerated post-processing stage, an enhanced and highly efficient variant of the LSD algorithm. UPAL matches or exceeds state-of-the-art performance in both point and line applications while significantly reducing computational cost, achieving, for instance, a 4x speedup and 10x smaller memory footprint over the ALIKED + DeepLSD pipeline. Code is publicly available at https://github.com/francois141/upal.},
   arxiv       = {2608.19894},
   code        = {https://github.com/francois141/upal},
-  selected    = {true}
+  selected    = {false}
 }
 
 @inproceedings{castes2025vfm,
@@ -39,7 +67,7 @@
   pdf         = {https://charlycst.github.io/papers/virtual-firmware-monitor.pdf},
   code        = {https://github.com/charlycst/miralis},
   website     = {https://miralis-firmware.github.io},
-  selected    = {true}
+  selected    = {false}
 }
 
 @inproceedings{castes2025hyperverif,
@@ -55,7 +83,7 @@
   pdf         = {https://miralis-firmware.github.io/papers/hyper-verif.pdf},
   code        = {https://github.com/charlycst/miralis},
   website     = {https://miralis-firmware.github.io},
-  selected    = {true}
+  selected    = {false}
 }
 
 @inproceedings{cvetkovic2024dirigent,
@@ -71,5 +99,5 @@
   arxiv       = {2404.16393},
   pdf         = {https://dl.acm.org/doi/pdf/10.1145/3694715.3695966},
   code        = {https://github.com/eth-easl/dirigent},
-  selected    = {true}
+  selected    = {false}
 }
